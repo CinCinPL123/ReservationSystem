@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">System Rezerwacji</h1>
+    <p class="lead">Zarządzaj swoimi obiektami lub rezerwuj usługi w prosty sposób.</p>
+    <hr />
+    @if (!User.Identity.IsAuthenticated)
+    {
+        <p>Zaloguj się, aby rozpocząć korzystanie z systemu.</p>
+    }
+    else
+    {
+        <p>Witaj, @User.Identity.Name! Wybierz akcję z menu powyżej.</p>
+    }
+</div>

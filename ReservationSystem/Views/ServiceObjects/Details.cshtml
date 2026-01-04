@@ -1,0 +1,75 @@
+﻿@model ReservationSystem.Models.ServiceObject
+
+@{
+    ViewData["Title"] = "Szczegóły Obiektu";
+}
+
+<h1>@Model.Name</h1>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">Adres: @Model.Address</h5>
+        <p class="card-text">@Model.Description</p>
+        <p class="card-text"><small class="text-muted">Dostawca: @Model.Provider.UserName</small></p>
+    </div>
+</div>
+
+<h3>Elementy do rezerwacji</h3>
+@if (Model.ReservationItems != null && Model.ReservationItems.Any())
+{
+    @foreach (var item in Model.ReservationItems)
+    {
+        <div class="card mb-2">
+            <div class="card-header">
+                @item.Name
+            </div>
+            <div class="card-body">
+                <p>@item.Description</p>
+                <h5>Dostępne terminy:</h5>
+                @if (item.AvailabilitySlots != null && item.AvailabilitySlots.Any())
+                {
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Termin</th>
+                                <th>Pojemność</th>
+                                <th>Akcja</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var slot in item.AvailabilitySlots.OrderBy(s => s.StartTime))
+                            {
+                                <tr>
+                                    <td>@slot.StartTime.ToString("yyyy-MM-dd HH:mm")</td>
+                                    <td>@slot.Capacity</td>
+                                    <td>
+                                        @if (slot.StartTime > DateTime.Now)
+                                        {
+                                            <a asp-controller="Reservations" asp-action="Create" asp-route-slotId="@slot.Id" class="btn btn-sm btn-success">Rezerwuj</a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Zakończone</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p>Brak terminów.</p>
+                }
+            </div>
+        </div>
+    }
+}
+else
+{
+    <p>Brak elementów do rezerwacji.</p>
+}
+
+<div>
+    <a asp-action="Index">Powrót do listy</a>
+</div>

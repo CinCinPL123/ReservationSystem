@@ -1,0 +1,40 @@
+﻿@model ReservationSystem.Models.Reservation
+
+@{
+    ViewData["Title"] = "Rezerwuj";
+}
+
+<h1>Rezerwuj</h1>
+
+<h4>Rezerwacja</h4>
+<p class="text-info">@ViewData["SlotInfo"]</p>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="AvailabilitySlotId" value="@ViewData["AvailabilitySlotId"]" />
+            <div class="form-group">
+                <label asp-for="Quantity" class="control-label"></label>
+                <input asp-for="Quantity" class="form-control" />
+                <span asp-validation-for="Quantity" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DurationMinutes" class="control-label"></label>
+                <input asp-for="DurationMinutes" class="form-control" />
+                <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-2">
+                <input type="submit" value="Rezerwuj" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-controller="ServiceObjects" asp-action="Index">Powrót do Obiektów</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,49 @@
+﻿@model ReservationSystem.Models.AvailabilitySlot
+
+@{
+    ViewData["Title"] = "Edytuj Slot";
+}
+
+<h1>Edytuj Slot</h1>
+
+<h4>Slot Dostępności</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="StartTime" class="control-label"></label>
+                <input asp-for="StartTime" class="form-control" />
+                <span asp-validation-for="StartTime" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Capacity" class="control-label"></label>
+                <input asp-for="Capacity" class="form-control" />
+                <span asp-validation-for="Capacity" class="text-danger"></span>
+            </div>
+             <div class="form-group">
+                <label asp-for="MinDurationMinutes" class="control-label"></label>
+                <input asp-for="MinDurationMinutes" class="form-control" />
+                <span asp-validation-for="MinDurationMinutes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ReservationItemId" class="control-label">Element</label>
+                <select asp-for="ReservationItemId" class="form-control" asp-items="ViewBag.ReservationItemId"></select>
+                <span asp-validation-for="ReservationItemId" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-2">
+                <input type="submit" value="Zapisz" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Powrót</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

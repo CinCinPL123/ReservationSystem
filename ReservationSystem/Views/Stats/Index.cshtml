@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "Statystyki";
+    var occupancyList = ViewData["Occupancy"] as IEnumerable<dynamic>;
+}
+
+<h1>Statystyki</h1>
+
+<div class="card mb-3">
+    <div class="card-body">
+         <h5 class="card-title">Współczynnik Anulowania</h5>
+         <p class="display-4">@String.Format("{0:0.00}", ViewData["CancelRate"]) %</p>
+    </div>
+</div>
+
+<h3>Obłożenie w godzinach szczytu</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Godzina</th>
+            <th>Obłożenie (%)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (occupancyList != null)
+        {
+            foreach (var item in occupancyList)
+            {
+                <tr>
+                    <td>@item.Hour:00 - @(item.Hour+1):00</td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                             <div class="progress flex-grow-1 me-2" style="height: 20px;">
+                                  <div class="progress-bar" role="progressbar" style="width: @item.Occupancy%" aria-valuenow="@item.Occupancy" aria-valuemin="0" aria-valuemax="100"></div>
+                             </div>
+                             <span>@String.Format("{0:0}", item.Occupancy)%</span>
+                        </div>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+    </tbody>
+</table>
+
+<h3>Liczba rezerwacji wg Obiektów</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nazwa Obiektu</th>
+            <th>Oczekujące</th>
+            <th>Potwierdzone</th>
+            <th>Anulowane</th>
+            <th>Suma</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (ViewData["ReservationsPerObject"] is IEnumerable<ReservationSystem.DTOs.ReservationStatsDto> statsList)
+        {
+            foreach (var item in statsList)
+            {
+                <tr>
+                    <td>@item.ServiceObjectName</td>
+                    <td>@item.PendingCount</td>
+                    <td>@item.ConfirmedCount</td>
+                    <td>@item.CancelledCount</td>
+                    <td>@item.TotalCount</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
